@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width,
+      initial-scale=1.0,
+      maximum-scale=1.0,
+      user-scalable=no">
+
+    <meta name="theme-color" content="#080808">
+
+    <title>FOR MA PAPA</title>
+
+    <style>
+
+        /* =========================================================
+           RESET
+        ========================================================= */
+
+        @font-face {
+            font-family: "Rosehot";
+            src: url("fonts/Rosehot.ttf") format("truetype");
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: "mj";
+            src: url("fonts/Mj.Ghalam.1.(farsgraphic.com).ttf") format("truetype");
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+
+            overflow-x: hidden;
+
+            background: #080808;
+            color: #eeeeee;
+
+            font-family:
+                    rosehot , mj ,
+                    sans-serif;
+
+            -webkit-font-smoothing: antialiased;
+        }
+
+
+        /* =========================================================
+           صفحه اول
+        ========================================================= */
+
+        #cover {
+            position: relative;
+
+            width: 100%;
+            min-height: 100vh;
+
+            display: flex;
+            flex-direction: column;
+
+            justify-content: center;
+            align-items: center;
+
+            padding: 20px;
+
+            overflow: hidden;
+
+            background:
+                    radial-gradient(
+                            circle at 50% -10%,
+                            #555555 0%,
+                            #303030 28%,
+                            #151515 60%,
+                            #050505 100%
+                    );
+        }
+
+
+        /* نور ماه در پس‌زمینه */
+
+        #cover::before {
+            content: "";
+
+            position: absolute;
+
+            width: 380px;
+            height: 380px;
+
+            top: -190px;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            border-radius: 50%;
+
+            background:
+                    radial-gradient(
+                            circle,
+                            rgba(255,255,255,.18),
+                            rgba(255,255,255,.05) 45%,
+                            transparent 72%
+                    );
+
+            filter: blur(8px);
+
+            animation:
+                    backgroundGlow 6s ease-in-out infinite;
+        }
+
+        @keyframes backgroundGlow {
+
+            0%, 100% {
+                opacity: .45;
+                transform:
+                        translateX(-50%)
+                        scale(.95);
+            }
+
+            50% {
+                opacity: .9;
+                transform:
+                        translateX(-50%)
+                        scale(1.08);
+            }
+        }
+
+
+        /* =========================================================
+           ستاره‌ها
+        ========================================================= */
+
+        .star {
+            position: fixed;
+
+            width: 2px;
+            height: 2px;
+
+            border-radius: 50%;
+
+            background: white;
+
+            box-shadow:
+                    0 0 7px
+                    rgba(255,255,255,.8);
+
+            pointer-events: none;
+
+            z-index: 1;
+
+            animation:
+                    starTwinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes starTwinkle {
+
+            0%, 100% {
+                opacity: .15;
+                transform: scale(.5);
+            }
+
+            50% {
+                opacity: .9;
+                transform: scale(1.5);
+            }
+        }
+
+
+        /* =========================================================
+           عنوان
+        ========================================================= */
+
+        .title {
+            position: relative;
+
+            z-index: 30;
+
+            text-align: center;
+
+            font-family:
+                    rosehot,
+                    mj,
+                    serif;
+
+            font-size:
+                    clamp(27px, 8vw, 38px);
+
+            font-weight: normal;
+
+            letter-spacing: 1px;
+
+            color: #f2f2f2;
+
+            text-shadow:
+                    0 0 25px
+                    rgba(255,255,255,.15);
+        }
+
+        .title-line {
+            position: relative;
+
+            z-index: 30;
+
+            width: 85px;
+            height: 1px;
+
+            margin: 14px auto;
+
+            background:
+                    linear-gradient(
+                            90deg,
+                            transparent,
+                            #aaa,
+                            transparent
+                    );
+        }
+
+        .subtitle {
+            position: relative;
+
+            z-index: 30;
+
+            margin-bottom: 42px;
+
+            color: #aaa;
+
+            font-size: 20px;
+
+            line-height: 2;
+
+            text-align: center;
+        }
+
+
+        /* =========================================================
+           پاکت
+        ========================================================= */
+
+        .envelope {
+            position: relative;
+
+            width:
+                    min(88vw, 350px);
+
+            aspect-ratio:
+                    1.5 / 1;
+
+            perspective: 1200px;
+
+            cursor: pointer;
+
+            touch-action: manipulation;
+
+            user-select: none;
+
+            filter:
+                    drop-shadow(
+                            0 25px 35px
+                            rgba(0,0,0,.75)
+                    );
+
+            animation:
+                    envelopeFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes envelopeFloat {
+
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .envelope:active {
+            transform: scale(.985);
+        }
+
+
+        /* =========================================================
+           بدنه پاکت
+        ========================================================= */
+
+        .envelope-body {
+            position: absolute;
+
+            inset: 0;
+
+            border-radius: 9px;
+
+            background:
+                    linear-gradient(
+                            145deg,
+                            #777777,
+                            #4b4b4b 45%,
+                            #252525
+                    );
+
+            border:
+                    1px solid
+                    rgba(255,255,255,.2);
+
+            z-index: 1;
+
+            box-shadow:
+
+                    inset 0 1px 0
+                    rgba(255,255,255,.2),
+
+                    inset 0 -20px 30px
+                    rgba(0,0,0,.3);
+        }
+
+
+        /* =========================================================
+           فضای واقعی داخل پاکت
+
+           این بخش باعث می‌شود برگه ابتدا
+           واقعاً داخل پاکت پنهان باشد.
+        ========================================================= */
+
+        .envelope-pocket {
+            position: absolute;
+
+            left: 0;
+            right: 0;
+            bottom: 0;
+
+            height: 72%;
+
+            overflow: hidden;
+
+            border-radius:
+                    0 0 9px 9px;
+
+            z-index: 2;
+        }
+
+
+        /* =========================================================
+           برگه
+
+           ★ مهم:
+           برگه در ابتدا پایین‌تر از دهانه قرار دارد.
+           بنابراین اصلاً دیده نمی‌شود.
+
+           سپس با translateY منفی،
+           به سمت بالای پاکت حرکت می‌کند.
+        ========================================================= */
+
+        .inside-letter {
+
+            position: absolute;
+
+            left: 9%;
+
+            /*
+               برگه در قسمت پایین و داخل پاکت قرار دارد.
+            */
+            top: 72%;
+
+            width: 82%;
+
+            height: 105%;
+
+            border-radius: 3px;
+
+            background:
+                    linear-gradient(
+                            135deg,
+                            #ffffff 0%,
+                            #f6f6f6 50%,
+                            #dddddd 100%
+                    );
+
+            color: #222222;
+
+            font-family:
+                    mj , rosehot
+                    serif;
+
+            font-size: 50px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            box-shadow:
+
+                    0 5px 12px
+                    rgba(0,0,0,.3),
+
+                    0 18px 35px
+                    rgba(0,0,0,.3);
+
+            /*
+               هیچ بخشی از برگه در ابتدا
+               بالای دهانه نیست.
+            */
+            transform:
+                    translateY(0);
+
+            z-index: 3;
+
+            transition:
+                    transform
+                    1.8s
+                    cubic-bezier(
+                            .16,
+                            .78,
+                            .22,
+                            1
+                    );
+        }
+
+
+        /* =========================================================
+           جلوی پاکت
+
+           این قسمت در حالت بسته روی برگه قرار دارد.
+        ========================================================= */
+
+        .pocket-front {
+            position: absolute;
+
+            left: 0;
+            right: 0;
+            bottom: 0;
+
+            height: 69%;
+
+            z-index: 8;
+
+            pointer-events: none;
+
+            border-radius:
+                    0 0 9px 9px;
+
+            background:
+
+                    linear-gradient(
+                            32deg,
+                            transparent 49.4%,
+                            rgba(255,255,255,.1) 50%,
+                            transparent 50.6%
+                    ),
+
+                    linear-gradient(
+                            -32deg,
+                            transparent 49.4%,
+                            rgba(255,255,255,.1) 50%,
+                            transparent 50.6%
+                    ),
+
+                    linear-gradient(
+                            145deg,
+                            #666666,
+                            #444444 50%,
+                            #292929
+                    );
+
+            box-shadow:
+
+                    inset 0 10px 20px
+                    rgba(255,255,255,.04),
+
+                    inset 0 -15px 25px
+                    rgba(0,0,0,.25);
+        }
+
+
+        /* =========================================================
+           در مثلثی پاکت
+        ========================================================= */
+
+        .flap {
+            position: absolute;
+
+            left: 0;
+            top: 0;
+
+            width: 100%;
+            height: 70%;
+
+            clip-path:
+                    polygon(
+                            0 0,
+                            100% 0,
+                            50% 100%
+                    );
+
+            background:
+                    linear-gradient(
+                            145deg,
+                            #888888,
+                            #595959 45%,
+                            #333333
+                    );
+
+            transform-origin:
+                    top center;
+
+            transform:
+                    rotateX(0deg);
+
+            transition:
+                    transform
+                    1.1s
+                    cubic-bezier(
+                            .18,
+                            .78,
+                            .22,
+                            1
+                    );
+
+            z-index: 12;
+
+            pointer-events: none;
+
+            filter:
+                    drop-shadow(
+                            0 4px 6px
+                            rgba(0,0,0,.45)
+                    );
+        }
+
+
+        /* خط روی در پاکت */
+
+        .flap::after {
+            content: "";
+
+            position: absolute;
+
+            left: 10%;
+            top: 1px;
+
+            width: 80%;
+            height: 1px;
+
+            background:
+                    rgba(255,255,255,.22);
+        }
+
+
+        /* =========================================================
+           ★ باز شدن پاکت
+        ========================================================= */
+
+
+        /*
+           اول در باز می‌شود.
+        */
+
+        .envelope.open .flap {
+
+            transform:
+                    rotateX(180deg);
+
+            /*
+               در پشت برگه قرار می‌گیرد.
+            */
+            z-index: 4;
+        }
+
+
+        /*
+           بعد از باز شدن،
+           برگه اجازه خروج از فضای پاکت را دارد.
+        */
+
+        .envelope.open .envelope-pocket {
+            overflow: visible;
+        }
+
+
+        /*
+           ★★★★★ حرکت واقعی برگه ★★★★★
+
+           برگه از پایین ظاهر نمی‌شود.
+
+           از داخل پاکت شروع می‌کند
+           و به سمت بالا می‌آید.
+        */
+
+        .envelope.open .inside-letter {
+
+            transform:
+                    translateY(-88%);
+
+            /*
+               در پایان روی جلوی پاکت قرار می‌گیرد.
+            */
+            z-index: 20;
+        }
+
+
+        /*
+           جلوی پاکت زیر برگه می‌ماند.
+        */
+
+        .envelope.open .pocket-front {
+            z-index: 8;
+        }
+
+
+        /* =========================================================
+           مهر ماه
+        ========================================================= */
+
+        .seal {
+
+            position: absolute;
+
+            left: 50%;
+            top: 54%;
+
+            width: 58px;
+            height: 58px;
+
+            transform:
+                    translate(-50%, -50%);
+
+            border-radius: 50%;
+
+            background:
+                    radial-gradient(
+                            circle at 35% 30%,
+                            #777777,
+                            #333333 65%,
+                            #181818
+                    );
+
+            border:
+                    1px solid
+                    rgba(255,255,255,.35);
+
+            z-index: 30;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            box-shadow:
+
+                    0 5px 12px
+                    rgba(0,0,0,.5),
+
+                    inset 0 1px 2px
+                    rgba(255,255,255,.25);
+
+            transition:
+                    opacity .6s ease,
+                    transform .7s ease;
+        }
+
+
+        /* ماه روی مهر */
+
+        .seal-moon {
+
+            position: relative;
+
+            width: 28px;
+            height: 28px;
+
+            border-radius: 50%;
+
+            background: #eeeeee;
+
+            overflow: hidden;
+
+            box-shadow:
+                    0 0 12px
+                    rgba(255,255,255,.45);
+
+            animation:
+                    sealMoon 3s ease-in-out infinite;
+        }
+
+        .seal-moon::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 30px;
+            height: 30px;
+
+            border-radius: 50%;
+
+            background: #292929;
+
+            left: 9px;
+            top: -5px;
+        }
+
+        @keyframes sealMoon {
+
+            0%,100% {
+                transform:
+                        rotate(-5deg)
+                        scale(1);
+            }
+
+            50% {
+                transform:
+                        rotate(5deg)
+                        scale(1.08);
+            }
+        }
+
+
+        .envelope.open .seal {
+
+            opacity: 0;
+
+            transform:
+                    translate(-50%,-50%)
+                    scale(.1)
+                    rotate(120deg);
+
+            pointer-events: none;
+        }
+
+
+        /* =========================================================
+           راهنما
+        ========================================================= */
+
+        .hint {
+
+            position: relative;
+
+            z-index: 30;
+
+            margin-top: 28px;
+
+            color: #999;
+
+            font-size: 20px;
+
+            animation:
+                    hintPulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes hintPulse {
+
+            0%,100% {
+                opacity: .35;
+            }
+
+            50% {
+                opacity: .95;
+            }
+        }
+
+
+        /* =========================================================
+           ماه‌های متحرک
+        ========================================================= */
+
+        .moon {
+
+            position: fixed;
+
+            width: 20px;
+            height: 20px;
+
+            border-radius: 50%;
+
+            pointer-events: none;
+
+            z-index: 500;
+
+            opacity: 0;
+
+            background:
+                    radial-gradient(
+                            circle at 35% 30%,
+                            #ffffff,
+                            #dddddd 50%,
+                            #aaaaaa 80%
+                    );
+
+            box-shadow:
+                    0 0 14px
+                    rgba(255,255,255,.35);
+
+            animation:
+                    moonFloat 7s linear forwards;
+        }
+
+        .moon::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 22px;
+            height: 22px;
+
+            border-radius: 50%;
+
+            background: #151515;
+
+            left: 8px;
+            top: -5px;
+        }
+
+        @keyframes moonFloat {
+
+            0% {
+
+                opacity: 0;
+
+                transform:
+                        translate3d(0,30px,0)
+                        rotate(0deg)
+                        scale(.5);
+            }
+
+            15% {
+                opacity: .75;
+            }
+
+            50% {
+
+                opacity: .5;
+
+                transform:
+                        translate3d(30px,-50vh,0)
+                        rotate(160deg)
+                        scale(.85);
+            }
+
+            100% {
+
+                opacity: 0;
+
+                transform:
+                        translate3d(-25px,-115vh,0)
+                        rotate(320deg)
+                        scale(1);
+            }
+        }
+
+
+        /* =========================================================
+           دکمه موسیقی
+        ========================================================= */
+
+        .music-control {
+
+            position: fixed;
+
+            right: 14px;
+            bottom: 14px;
+
+            width: 49px;
+            height: 49px;
+
+            border-radius: 50%;
+
+            border:
+                    1px solid #666666;
+
+            background:
+                    rgba(25,25,25,.95);
+
+            z-index: 1000;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            cursor: pointer;
+
+            box-shadow:
+                    0 8px 25px
+                    rgba(0,0,0,.65);
+        }
+
+        .music-ring {
+
+            position: absolute;
+
+            width: 38px;
+            height: 38px;
+
+            border-radius: 50%;
+
+            border:
+                    1px solid
+                    rgba(255,255,255,.25);
+
+            animation:
+                    musicRotate 2s linear infinite;
+        }
+
+        @keyframes musicRotate {
+
+            from {
+                transform: rotate(0);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .music-symbol {
+
+            width: 10px;
+            height: 17px;
+
+            border-left:
+                    2px solid #eeeeee;
+
+            border-top:
+                    2px solid #eeeeee;
+
+            transform:
+                    rotate(15deg);
+        }
+
+
+        /* =========================================================
+           صفحه نامه
+        ========================================================= */
+
+        #letterPage {
+
+            display: none;
+
+            position: relative;
+
+            width: 100%;
+
+            min-height: 100vh;
+
+            padding:
+                    24px
+                    12px
+                    90px;
+
+            overflow: hidden;
+
+            background:
+                    radial-gradient(
+                            circle at 50% 0%,
+                            #4b4b4b,
+                            #242424 45%,
+                            #090909 100%
+                    );
+        }
+
+
+        /* =========================================================
+           کاغذ نامه
+        ========================================================= */
+
+        .paper {
+
+            position: relative;
+
+            z-index: 2;
+
+            width: 100%;
+            max-width: 720px;
+
+            margin: auto;
+
+            padding:
+                    42px 22px 55px;
+
+            border-radius: 5px;
+
+            background:
+                    linear-gradient(
+                            135deg,
+                            #ffffff,
+                            #f5f5f5 35%,
+                            #e1e1e1
+                    );
+
+            color: #202020;
+
+            box-shadow:
+
+                    0 8px 12px
+                    rgba(0,0,0,.35),
+
+                    0 25px 45px
+                    rgba(0,0,0,.48),
+
+                    0 55px 90px
+                    rgba(0,0,0,.65),
+
+                    inset 0 1px 0
+                    rgba(255,255,255,.95);
+
+            transform:
+                    perspective(1200px)
+                    rotateX(1deg);
+
+            animation:
+                    paperIn
+                    1.25s
+                    cubic-bezier(.16,.8,.25,1)
+                    both;
+        }
+
+        @keyframes paperIn {
+
+            0% {
+
+                opacity: 0;
+
+                transform:
+                        perspective(1200px)
+                        rotateX(8deg)
+                        translateY(55px)
+                        scale(.94);
+            }
+
+            55% {
+
+                opacity: 1;
+
+                transform:
+                        perspective(1200px)
+                        rotateX(-1deg)
+                        translateY(-6px)
+                        scale(1.01);
+            }
+
+            100% {
+
+                opacity: 1;
+
+                transform:
+                        perspective(1200px)
+                        rotateX(1deg)
+                        translateY(0)
+                        scale(1);
+            }
+        }
+
+
+        /* =========================================================
+           عنوان نامه
+        ========================================================= */
+
+        .letter-title {
+
+            text-align: center;
+
+            font-family:
+                    rosehot, mj,
+                    serif;
+
+            font-size: 50px;
+
+            font-weight: normal;
+
+            color: #151515;
+
+            text-shadow:
+                    0 1px 0 white,
+                    0 2px 3px
+                    rgba(0,0,0,.15);
+        }
+
+        .letter-line {
+
+            width: 90px;
+
+            height: 1px;
+
+            margin:
+                    14px auto 11px;
+
+            background:
+                    linear-gradient(
+                            90deg,
+                            transparent,
+                            #444444,
+                            transparent
+                    );
+        }
+
+        .letter-subtitle {
+
+            text-align: center;
+
+            color: #777777;
+
+            font-family:
+                    rosehot , mj,
+                    serif;
+
+            font-size: 25px;
+
+            margin-bottom: 32px;
+        }
+
+
+        /* =========================================================
+           متن نامه
+        ========================================================= */
+
+        .letter-text {
+
+            color: #242424;
+
+            font-size: 15px;
+
+            line-height: 2.15;
+
+            text-align: right;
+        }
+
+        .letter-text p {
+            margin-bottom: 24px;
+        }
+
+
+        /* متن خاص */
+
+        .special {
+
+            margin:
+                    35px 0;
+
+            padding:
+                    23px 15px;
+
+            text-align: center;
+
+            color: #292929;
+
+            font-family:
+                    Rosehot , mj ,
+                    serif;
+
+            font-size: 20px;
+
+            line-height: 2;
+
+            border-top:
+                    1px solid #777777;
+
+            border-bottom:
+                    1px solid #777777;
+
+            background:
+                    linear-gradient(
+                            90deg,
+                            transparent,
+                            rgba(0,0,0,.035),
+                            transparent
+                    );
+        }
+
+        .specials{
+
+            margin:
+                    35px 0;
+
+            padding:
+                    23px 15px;
+
+            /*text-align: center;*/
+
+            color: #292929;
+
+            font-family:
+                    Rosehot , mj ,
+                    serif;
+
+            font-size: 20px;
+
+            line-height: 2;
+
+            border-top:
+                    1px solid #777777;
+
+            border-bottom:
+                    1px solid #777777;
+
+            background:
+                    linear-gradient(
+                            90deg,
+                            transparent,
+                            rgba(0,0,0,.035),
+                            transparent
+                    );
+
+        }
+        /* =========================================================
+           امضا
+        ========================================================= */
+
+        .signature {
+
+            margin-top: 48px;
+
+            text-align: left;
+
+            color: #555555;
+
+            font-family:
+                    Rosehot , mj ,
+                    serif;
+
+            font-size: 20px;
+
+            line-height: 2;
+        }
+
+
+        /* =========================================================
+           انیمیشن نوشته‌ها
+        ========================================================= */
+
+        .fade-text {
+
+            opacity: 0;
+
+            transform:
+                    translateY(15px);
+            font-size: 20px;
+            transition:
+                    opacity 1s ease,
+                    transform 1s ease;
+        }
+
+        .fade-text.visible {
+
+            opacity: 1;
+
+            transform:
+                    translateY(0);
+        }
+
+        .moonie{
+            position: absolute;
+
+            width: 23rem;
+            height: 23rem;
+            align-items: center;
+            right: 15rem;
+            top: 40px;
+            object-fit: contain;
+
+            z-index: 0;
+
+            pointer-events: none;
+        }
+        /* =========================================================
+           دکمه برگشت
+        ========================================================= */
+
+        .back-button {
+
+            display: block;
+
+            margin:
+                    40px auto 0;
+
+            padding:
+                    12px 28px;
+
+            border:
+                    1px solid #555555;
+
+            border-radius: 30px;
+
+            background:
+                    #191919;
+
+            color:
+                    #eeeeee;
+
+            font-family:
+                    Rosehot ,serif;
+            font-size:
+                    13px;
+
+            cursor:
+                    pointer;
+        }
+
+
+        /* =========================================================
+           موبایل
+        ========================================================= */
+
+        @media (max-width: 600px) {
+
+            .title {
+                font-size: 27px;
+            }
+
+            .envelope {
+                width:
+                        min(88vw, 340px);
+            }
+
+            #letterPage {
+                padding:
+                        18px
+                        11px
+                        80px;
+            }
+
+            .paper {
+                padding:
+                        34px
+                        18px
+                        48px;
+            }
+
+            .letter-title {
+                font-size: 50px;
+            }
+
+            .letter-text {
+                font-size: 15px;
+                line-height: 2.05;
+            }
+        }
+
+
+        @media (max-width: 360px) {
+
+            .letter-text {
+                font-size: 14px;
+            }
+
+            .letter-title {
+                font-size: 25px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     صفحه اول
+===================================================== -->
+
+<section id="cover">
+
+    <h1 class="title">
+        FOR MA PAPA
+    </h1>
+
+    <div class="title-line"></div>
+
+    <div class="subtitle">
+
+    </div>
+
+
+    <!-- =================================================
+         پاکت
+    ================================================== -->
+
+    <div
+            class="envelope"
+            id="envelope"
+    >
+
+        <!-- بدنه پاکت -->
+        <div class="envelope-body"></div>
+
+
+        <!-- فضای داخلی -->
+        <div class="envelope-pocket">
+
+
+            <!-- ★ برگه داخل پاکت -->
+            <div class="inside-letter">
+                برای تو
+            </div>
+
+
+            <!-- جلوی پاکت -->
+            <div class="pocket-front"></div>
+
+        </div>
+
+
+        <!-- در مثلثی پاکت -->
+        <div class="flap"></div>
+
+
+        <!-- مهر ماه -->
+        <div class="seal">
+            <div class="seal-moon"></div>
+        </div>
+
+    </div>
+
+
+    <div class="hint">
+        .Tap the envelope to open it
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     موسیقی
+
+     حتماً فایل music.m4a را
+     کنار همین index.html قرار بده.
+===================================================== -->
+
+<audio id="music" preload="auto">
+    <source src="song/still with you.mp3" type="audio/mp3">
+</audio>
+
+
+
+
+<!-- دکمه موسیقی -->
+
+<button
+        class="music-control"
+        id="musicControl"
+        aria-label="موسیقی">
+
+    <span class="music-ring"></span>
+
+    <span class="music-symbol"></span>
+
+</button>
+
+
+
+<!-- =====================================================
+     صفحه نامه
+===================================================== -->
+
+<section id="letterPage">
+
+    <div class="paper">
+
+
+        <h1 class="letter-title">
+            برای تو، که تمام منی
+        </h1>
+        <p></p>
+
+        <div class="letter-text">
+
+
+            <p class="fade-text">
+                روزت مبارک باباییم
+                بابایی شاید هیچ وقت نتونم با کلمات احساساتم بیان کنم
+                میخوام بدونی تو امن ترین آدم زندگیمی
+
+            </p>
+            امن ترین مکان و آرامش  بخش ترین قسمت زندگی من
+            بابایی تو قهرمان منی
+
+
+            <p class="fade-text">
+                تو برام معنای زندگی من کسی که با همه خستگی هاش کنارم بود و
+                پشت لبخند تلخش پر از مهربونی و عشق بود
+
+
+            </p>
+            بابا شاید کمتر بهت گفته باشم ،اگه کل دنیا رو بهم بدن  من فقط تورو میخوام‌و از همه جا سمت تو فرار میکنم و بغلت همون خونه ی گرم همیشگی منه .
+
+
+
+            <p class="fade-text">
+
+                تو پناه ، افتخار و خوشبختی من، خونه ی من و فرشته ی زمینی منی .
+
+            </p>
+
+            <p class="fade-text">
+                بابایی قهرمان منی ،یادت بمونه تا ابد تو تنها بابایی و مرد زندگی منی
+
+                </P>
+
+            <p class="fade-text">
+                چه بی تابانه میخواهمت ای دوریت آزمون تلخ زنده به گوری!
+                <br>
+               چه بی تابانه تو را طلب میکنم!
+                <br>
+              بر پشت سمندی گوئی نوزین که قرارش نیست
+                <br>
+              و فاصله تجربه ای بیهوده است...
+            </p>
+
+            <p class="fade-text">
+                آرزوی این دختر  و تمام دلخوشی شقایقی
+
+                <br> روزت مبارک عزیزترین مرد زندگی من <br>
+
+            </p>
+
+        </div>
+
+
+        <div class="signature fade-text">
+
+
+
+            - از طرف ماریا
+
+        </div>
+
+
+        <button
+                class="back-button"
+                id="backButton">
+
+            Return
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<script>
+
+    /* =========================================================
+       عناصر
+    ========================================================= */
+
+    const envelope =
+        document.getElementById("envelope");
+
+    const cover =
+        document.getElementById("cover");
+
+    const letterPage =
+        document.getElementById("letterPage");
+
+    const music =
+        document.getElementById("music");
+
+    let opened = false;
+
+
+    /* =========================================================
+       پخش موسیقی
+
+       روی موبایل، Chrome اجازه autoplay
+       بدون تعامل کاربر را نمی‌دهد.
+
+       بنابراین دقیقاً با لمس پاکت
+       موسیقی شروع می‌شود.
+    ========================================================= */
+
+    function startMusic() {
+
+        music.volume = 0.4;
+
+        const playPromise =
+            music.play();
+
+        if (playPromise !== undefined) {
+
+            playPromise.catch(
+                function(error) {
+
+                    console.log(
+                        "Music playback blocked:",
+                        error
+                    );
+
+                }
+            );
+        }
+    }
+
+
+    /* =========================================================
+       باز کردن پاکت
+    ========================================================= */
+
+    function openEnvelope() {
+
+        if (opened) {
+            return;
+        }
+
+        opened = true;
+
+
+        /* موسیقی بلافاصله با لمس پاکت */
+
+        startMusic();
+
+
+        /* باز شدن پاکت */
+
+        envelope.classList.add("open");
+
+
+
+        /*
+           اجازه می‌دهیم انیمیشن پاکت
+           کامل شود، بعد نامه نمایش داده شود.
+        */
+
+        setTimeout(
+            function() {
+
+                cover.style.display =
+                    "none";
+
+                letterPage.style.display =
+                    "block";
+
+                window.scrollTo(
+                    0,
+                    0
+                );
+
+                showLetter();
+
+            },
+            2200
+        );
+    }
+
+
+    /* =========================================================
+       کلیک
+    ========================================================= */
+
+    envelope.addEventListener(
+        "click",
+        openEnvelope
+    );
+
+
+    /* =========================================================
+       لمس موبایل
+    ========================================================= */
+
+    envelope.addEventListener(
+        "touchend",
+        function(event) {
+
+            event.preventDefault();
+
+            openEnvelope();
+
+        },
+        {
+            passive: false
+        }
+    );
+
+
+    /* =========================================================
+       نمایش تدریجی متن
+    ========================================================= */
+
+    function showLetter() {
+
+        const texts =
+            document.querySelectorAll(
+                ".fade-text"
+            );
+
+        texts.forEach(
+            function(text, index) {
+
+                setTimeout(
+                    function() {
+
+                        text.classList.add(
+                            "visible"
+                        );
+
+                    },
+                    250 +
+                    index * 380
+                );
+
+            }
+        );
+    }
+
+
+    /* =========================================================
+       برگشت به پاکت
+    ========================================================= */
+
+    document
+        .getElementById("backButton")
+        .addEventListener(
+            "click",
+            function() {
+
+                letterPage.style.display =
+                    "none";
+
+                cover.style.display =
+                    "flex";
+
+                envelope.classList.remove(
+                    "open"
+                );
+
+                opened = false;
+
+                window.scrollTo(
+                    0,
+                    0
+                );
+
+            }
+        );
+
+
+    /* =========================================================
+       ماه‌های شناور
+    ========================================================= */
+
+    function createMoons() {
+
+        for (
+            let i = 0;
+            i < 10;
+            i++
+        ) {
+            function openLetter() {
+
+                music.volume = 0.5;
+
+                music.play()
+                    .catch(error => {
+                        console.log(error);
+                    });
+
+                envelope.classList.add("open");
+
+                // بقیه کدهای باز شدن نامه...
+            }
+            setTimeout(
+                function() {
+
+                    const moon =
+                        document.createElement(
+                            "div"
+                        );
+
+                    moon.className =
+                        "moon";
+
+
+                    const size =
+                        14 +
+                        Math.random() * 10;
+
+
+                    moon.style.width =
+                        size + "px";
+
+                    moon.style.height =
+                        size + "px";
+
+
+                    moon.style.left =
+                        Math.random() * 100
+                        + "vw";
+
+
+                    moon.style.animationDuration =
+                        6 +
+                        Math.random() * 4
+                        + "s";
+
+
+                    document.body.appendChild(
+                        moon
+                    );
+
+
+                    setTimeout(
+                        function() {
+
+                            moon.remove();
+
+                        },
+                        11000
+                    );
+
+                },
+                i * 330
+            );
+        }
+    }
+
+
+    /* =========================================================
+       ستاره‌ها
+    ========================================================= */
+
+    function createStars() {
+
+        for (
+            let i = 0;
+            i < 35;
+            i++
+        ) {
+
+            const star =
+                document.createElement(
+                    "div"
+                );
+
+
+            star.className =
+                "star";
+
+
+            const size =
+                1 +
+                Math.random() * 1.5;
+
+
+            star.style.width =
+                size + "px";
+
+            star.style.height =
+                size + "px";
+
+
+            star.style.left =
+                Math.random() * 100
+                + "vw";
+
+
+            star.style.top =
+                Math.random() * 100
+                + "vh";
+
+
+            star.style.animationDelay =
+                Math.random() * 3
+                + "s";
+
+
+            document.body.appendChild(
+                star
+            );
+        }
+    }
+
+
+    createStars();
+
+
+    /* =========================================================
+       دکمه موسیقی
+    ========================================================= */
+
+    document
+        .getElementById("musicControl")
+        .addEventListener(
+            "click",
+            function(event) {
+
+                event.stopPropagation();
+
+                if (music.paused) {
+
+                    startMusic();
+
+                } else {
+
+                    music.pause();
+
+                }
+
+            }
+        );
+
+</script>
+
+</body>
+</html>
